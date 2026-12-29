@@ -11,7 +11,10 @@ on:
 
 jobs:
   unit_tests:
-    runs-on: ubuntu-latest
+    # Ruby 2.3 and 3.2 stay on ubuntu-24.04 until their ubuntu-26.04 builds are fixed:
+    # - Ruby 2.3 loads two OpenSSL versions there and crashes on exit.
+    # - The image's preinstalled Ruby 3.2 cannot build jaro_winkler, which old RuboCop versions need.
+    runs-on: ${{ (matrix.ruby == '2.3' || matrix.ruby == '3.2') && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       matrix:
         ruby: ['2.4', '2.5', '2.6', '2.7', '3.0', '3.1', '3.2', '3.3', '3.4']
