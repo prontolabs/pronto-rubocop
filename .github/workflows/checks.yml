@@ -24,6 +24,10 @@ jobs:
             rubocop: '0.63.1'
           - ruby: '2.3'
             rubocop: '0.81.0'
+          - ruby: '4.0'
+            rubocop: '< 2.0'
+          - ruby: '4.1'
+            rubocop: '< 2.0'
         exclude:
           - ruby: '2.4'
             rubocop: '1.29.1'
